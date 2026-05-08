@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hashpack-password-recovery"
+version = "1.0.0"
+description = "Offline toolkit for hashpack password recovery, recovery phrase validation and batch scanning of wallet backups and keystores."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Hashpack Password Recovery Contributors" }]
+keywords = [
+  "hashpack password recovery",
+  "hashpack recovery phrase",
+  "hashpack wallet recovery",
+  "jaxx liberty keystore",
+  "jaxx liberty password recovery",
+]
+
+[project.scripts]
+hashpack-password-recovery = "hashpackpassword.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
