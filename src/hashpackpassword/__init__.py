@@ -4,3 +4,9 @@ from .recovery import (
     CandidateResult,
     MnemonicCheck,
     RecoveryReport,
+    ScanSummary,
+    check_mnemonic,
+    derive_candidates,
+    scan_directory,
+    scan_keystore,
+)
