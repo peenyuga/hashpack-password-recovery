@@ -12,3 +12,11 @@ from .recovery import (
     check_mnemonic,
     derive_candidates,
     scan_directory,
+    scan_keystore,
+)
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="hashpack-password-recovery",
+        description="Offline recovery toolkit for wallet backups and recovery phrases.",
