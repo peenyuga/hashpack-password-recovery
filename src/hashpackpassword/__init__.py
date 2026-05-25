@@ -10,3 +10,10 @@ from .recovery import (
     scan_directory,
     scan_keystore,
 )
+
+__all__ = [
+    "CandidateResult",
+    "MnemonicCheck",
+    "RecoveryReport",
+    "ScanSummary",
+    "check_mnemonic",
