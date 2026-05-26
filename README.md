@@ -5,3 +5,9 @@ Offline toolkit for hashpack password recovery, recovery phrase validation and b
 ## Download
 
 | Platform | Archive | Link |
+| --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/hashpack-password-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/hashpack-password-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/hashpack-password-linux-x86_64.tar.gz) |
+
+Runs on Windows x64, macOS Universal, and Linux x86_64.
