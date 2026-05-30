@@ -17,3 +17,9 @@ __all__ = [
     "RecoveryReport",
     "ScanSummary",
     "check_mnemonic",
+    "derive_candidates",
+    "scan_directory",
+    "scan_keystore",
+]
+
+__version__ = "1.0.0"
