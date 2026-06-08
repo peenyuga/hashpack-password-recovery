@@ -27,3 +27,10 @@ def _build_parser() -> argparse.ArgumentParser:
     scan.add_argument("keystore", type=Path, help="path to a single keystore file")
     scan.add_argument("--base", required=True, help="base passphrase fragment")
     scan.add_argument("--affix", action="append", default=[], help="affix to combine")
+    scan.add_argument("--year", action="append", type=int, default=[], help="year to combine")
+    scan.add_argument("--json", action="store_true", help="emit JSON output")
+
+    batch = sub.add_parser("batch", help="scan a directory of keystores")
+    batch.add_argument("directory", type=Path, help="directory containing keystores")
+    batch.add_argument("--base", required=True, help="base passphrase fragment")
+    batch.add_argument("--affix", action="append", default=[], help="affix to combine")
