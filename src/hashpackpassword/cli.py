@@ -34,3 +34,10 @@ def _build_parser() -> argparse.ArgumentParser:
     batch.add_argument("directory", type=Path, help="directory containing keystores")
     batch.add_argument("--base", required=True, help="base passphrase fragment")
     batch.add_argument("--affix", action="append", default=[], help="affix to combine")
+    batch.add_argument("--year", action="append", type=int, default=[], help="year to combine")
+    batch.add_argument("--json", action="store_true", help="emit JSON output")
+
+    phrase = sub.add_parser("phrase", help="validate a recovery phrase")
+    phrase.add_argument("phrase", help="recovery phrase words")
+    phrase.add_argument("--wordlist", type=Path, default=None, help="optional wordlist file")
+    phrase.add_argument("--json", action="store_true", help="emit JSON output")
