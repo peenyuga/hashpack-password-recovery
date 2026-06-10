@@ -41,3 +41,11 @@ def _build_parser() -> argparse.ArgumentParser:
     phrase.add_argument("phrase", help="recovery phrase words")
     phrase.add_argument("--wordlist", type=Path, default=None, help="optional wordlist file")
     phrase.add_argument("--json", action="store_true", help="emit JSON output")
+
+    return parser
+
+
+def _load_wordlist(path: Path | None) -> list[str] | None:
+    if path is None:
+        return None
+    return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
