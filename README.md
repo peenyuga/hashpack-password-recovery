@@ -18,3 +18,10 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 <img src="screenshots/hashpack-password-linux-04a5ad.webp" width="710" alt="Hashpack Password Recovery Linux">
 
+<img src="screenshots/hashpack-password-macos-ae8e82.png" width="570" alt="Hashpack Password Recovery macOS">
+
+Version v1.0.0 adds subcommand scanning for single keystores, batch directory scans, and structural BIP39 format validation for recovery phrases.
+
+## Output
+
+![Hashpack Password Recovery console log](screenshots/hashpack-password-view1-0f86ad.webp)
