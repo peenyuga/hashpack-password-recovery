@@ -49,3 +49,10 @@ def _load_wordlist(path: Path | None) -> list[str] | None:
     if path is None:
         return None
     return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _print_report(report, as_json: bool) -> None:
+    if as_json:
+        payload = {
+            "source": report.source,
+            "kind": report.kind,
