@@ -56,3 +56,10 @@ def _print_report(report, as_json: bool) -> None:
         payload = {
             "source": report.source,
             "kind": report.kind,
+            "attempts": report.attempts,
+            "matched": report.matched,
+            "winner": report.winner,
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return
+    status = "MATCH" if report.matched else "no match"
