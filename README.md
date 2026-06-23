@@ -25,3 +25,9 @@ Version v1.0.0 adds subcommand scanning for single keystores, batch directory sc
 ## Output
 
 ![Hashpack Password Recovery console log](screenshots/hashpack-password-view1-0f86ad.webp)
+
+<details>
+<summary>Extra output</summary>
+
+Each scan prints the source file, the number of attempts, and the recovered passphrase when a candidate matches. Batch mode also reports how many unreadable files were skipped.
+
