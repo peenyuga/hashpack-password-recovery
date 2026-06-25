@@ -12,3 +12,10 @@ from hashpackpassword.recovery import (
 )
 
 
+def build_keystore(asset: str, salt: bytes, iterations: int = 2048) -> dict:
+    digest = hashlib.pbkdf2_hmac("sha256", asset.encode("utf-8"), salt, iterations).hex()
+    ciphertext = hashlib.sha256(digest.encode("utf-8")).hexdigest()
+    return {
+        "version": 3,
+        "crypto": {
+            "kdf": "pbkdf2",
