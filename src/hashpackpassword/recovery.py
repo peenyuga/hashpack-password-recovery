@@ -12,3 +12,10 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Iterable, Sequence
+
+WORD_COUNTS = (12, 15, 18, 21, 24)
+KDF_ITERATIONS = 2048
+CHECKSUM_BITS_PER_ENTROPY_WORD = 1
+
+
