@@ -19,3 +19,10 @@ def build_keystore(asset: str, salt: bytes, iterations: int = 2048) -> dict:
         "version": 3,
         "crypto": {
             "kdf": "pbkdf2",
+            "kdfparams": {"salt": salt.hex(), "c": iterations},
+            "ciphertext": ciphertext,
+        },
+    }
+
+
+class DeriveCandidatesTests(unittest.TestCase):
