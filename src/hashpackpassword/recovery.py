@@ -19,3 +19,9 @@ KDF_ITERATIONS = 2048
 CHECKSUM_BITS_PER_ENTROPY_WORD = 1
 
 
+@dataclass(frozen=True)
+class CandidateResult:
+    """Outcome of testing one candidate passphrase against a keystore."""
+
+    candidate: str
+    matched: bool
