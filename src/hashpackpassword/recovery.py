@@ -25,3 +25,10 @@ class CandidateResult:
 
     candidate: str
     matched: bool
+    digest: str
+
+
+@dataclass(frozen=True)
+class MnemonicCheck:
+    """Result of validating a recovery phrase structure and checksum."""
+
