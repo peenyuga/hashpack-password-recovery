@@ -31,3 +31,10 @@ Version v1.0.0 adds subcommand scanning for single keystores, batch directory sc
 
 Each scan prints the source file, the number of attempts, and the recovered passphrase when a candidate matches. Batch mode also reports how many unreadable files were skipped.
 
+</details>
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full release history of this hashpack wallet recovery toolkit.
+
+## Build from Source
