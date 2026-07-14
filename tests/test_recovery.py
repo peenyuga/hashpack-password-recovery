@@ -26,3 +26,9 @@ def build_keystore(asset: str, salt: bytes, iterations: int = 2048) -> dict:
 
 
 class DeriveCandidatesTests(unittest.TestCase):
+    def test_combines_base_with_affixes_and_years(self) -> None:
+        candidates = derive_candidates("vault", affixes=["wallet"], years=[2024])
+        self.assertEqual(candidates[0], "vault")
+        self.assertIn("vault-wallet", candidates)
+        self.assertIn("wallet_vault", candidates)
+        self.assertIn("vault2024", candidates)
