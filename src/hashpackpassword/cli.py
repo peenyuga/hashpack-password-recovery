@@ -63,3 +63,10 @@ def _print_report(report, as_json: bool) -> None:
         print(json.dumps(payload, indent=2, sort_keys=True))
         return
     status = "MATCH" if report.matched else "no match"
+    print(f"{report.source}: {status} after {report.attempts} attempt(s)")
+    if report.winner is not None:
+        print(f"  recovered passphrase: {report.winner}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _build_parser()
