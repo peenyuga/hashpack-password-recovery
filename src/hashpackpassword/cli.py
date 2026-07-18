@@ -70,3 +70,10 @@ def _print_report(report, as_json: bool) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
+    args = parser.parse_args(argv)
+
+    if args.command == "phrase":
+        try:
+            wordlist = _load_wordlist(args.wordlist)
+        except OSError as exc:
+            print(f"error: {exc}", file=sys.stderr)
