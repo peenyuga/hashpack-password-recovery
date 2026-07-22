@@ -77,3 +77,11 @@ def main(argv: list[str] | None = None) -> int:
             wordlist = _load_wordlist(args.wordlist)
         except OSError as exc:
             print(f"error: {exc}", file=sys.stderr)
+            return 2
+        result = check_mnemonic(args.phrase, wordlist)
+        if args.json:
+            print(json.dumps(result.__dict__, indent=2, sort_keys=True))
+        else:
+            verdict = "valid" if result.valid_length and result.valid_checksum else "invalid"
+            print(f"{verdict}: {result.reason} ({result.word_count} words)")
+        return 0 if result.valid_length and result.valid_checksum else 1
