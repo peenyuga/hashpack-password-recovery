@@ -32,3 +32,10 @@ class DeriveCandidatesTests(unittest.TestCase):
         self.assertIn("vault-wallet", candidates)
         self.assertIn("wallet_vault", candidates)
         self.assertIn("vault2024", candidates)
+        self.assertEqual(len(candidates), len(set(candidates)))
+
+
+class ScanKeystoreTests(unittest.TestCase):
+    def test_finds_matching_candidate_in_batch_scan(self) -> None:
+        salt = b"hashpack-salt-01"
+        with tempfile.TemporaryDirectory() as tmp:
