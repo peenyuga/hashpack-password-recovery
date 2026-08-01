@@ -38,3 +38,10 @@ Each scan prints the source file, the number of attempts, and the recovered pass
 See [CHANGELOG.md](CHANGELOG.md) for the full release history of this hashpack wallet recovery toolkit.
 
 ## Build from Source
+
+```
+pyproject.toml
+src/hashpackpassword/__init__.py
+src/hashpackpassword/recovery.py
+src/hashpackpassword/cli.py
+tests/test_recovery.py
