@@ -32,3 +32,10 @@ class CandidateResult:
 class MnemonicCheck:
     """Result of validating a recovery phrase structure and checksum."""
 
+    phrase: str
+    word_count: int
+    valid_length: bool
+    valid_checksum: bool
+    reason: str
+
+
