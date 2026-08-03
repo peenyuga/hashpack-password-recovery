@@ -39,3 +39,10 @@ class ScanKeystoreTests(unittest.TestCase):
     def test_finds_matching_candidate_in_batch_scan(self) -> None:
         salt = b"hashpack-salt-01"
         with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            keystore = build_keystore("vault-2024", salt)
+            (root / "backup.json").write_text(json.dumps(keystore), encoding="utf-8")
+            candidates = derive_candidates("vault", affixes=["wallet"], years=[2024])
+            report = scan_keystore(root / "backup.json", candidates)
+            self.assertTrue(report.matched)
+            self.assertEqual(report.winner, "vault-2024")
