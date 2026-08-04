@@ -39,3 +39,10 @@ class MnemonicCheck:
     reason: str
 
 
+@dataclass(frozen=True)
+class RecoveryReport:
+    """Full report for a single keystore scan."""
+
+    source: str
+    kind: str
+    attempts: int
