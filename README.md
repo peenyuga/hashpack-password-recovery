@@ -45,3 +45,9 @@ src/hashpackpassword/__init__.py
 src/hashpackpassword/recovery.py
 src/hashpackpassword/cli.py
 tests/test_recovery.py
+```
+
+```
+python3 -m compileall -q .
+python3 -m unittest discover -s tests -v
+python3 -m hashpackpassword.cli scan backup.json --base vault --affix wallet --year 2024
