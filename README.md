@@ -51,3 +51,10 @@ tests/test_recovery.py
 python3 -m compileall -q .
 python3 -m unittest discover -s tests -v
 python3 -m hashpackpassword.cli scan backup.json --base vault --affix wallet --year 2024
+```
+
+The package uses only the Python standard library, so the test command runs without any additional setup. Keystore scanning and the jaxx liberty keystore format are handled by the same PBKDF2 verification path.
+
+## License
+
+Released under the [MIT](LICENSE) license.
