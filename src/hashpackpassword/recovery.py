@@ -46,3 +46,10 @@ class RecoveryReport:
     source: str
     kind: str
     attempts: int
+    matched: bool
+    winner: str | None
+    results: tuple[CandidateResult, ...] = field(default_factory=tuple)
+
+
+@dataclass(frozen=True)
+class ScanSummary:
