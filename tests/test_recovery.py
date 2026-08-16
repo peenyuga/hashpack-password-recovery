@@ -46,3 +46,10 @@ class ScanKeystoreTests(unittest.TestCase):
             report = scan_keystore(root / "backup.json", candidates)
             self.assertTrue(report.matched)
             self.assertEqual(report.winner, "vault-2024")
+            summary = scan_directory(root, candidates)
+            self.assertEqual(summary.matched, 1)
+            self.assertEqual(len(summary.reports), 1)
+
+
+class MnemonicCheckTests(unittest.TestCase):
+    def test_rejects_unsupported_word_count(self) -> None:
