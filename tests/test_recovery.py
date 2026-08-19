@@ -53,3 +53,10 @@ class ScanKeystoreTests(unittest.TestCase):
 
 class MnemonicCheckTests(unittest.TestCase):
     def test_rejects_unsupported_word_count(self) -> None:
+        result = check_mnemonic("alpha beta gamma delta")
+        self.assertFalse(result.valid_length)
+        self.assertEqual(result.reason, "unsupported word count")
+
+    def test_accepts_twelve_alphabetic_words_without_wordlist(self) -> None:
+        phrase = " ".join(["alpha"] * 12)
+        result = check_mnemonic(phrase)
