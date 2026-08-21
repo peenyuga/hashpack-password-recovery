@@ -85,3 +85,10 @@ def main(argv: list[str] | None = None) -> int:
             verdict = "valid" if result.valid_length and result.valid_checksum else "invalid"
             print(f"{verdict}: {result.reason} ({result.word_count} words)")
         return 0 if result.valid_length and result.valid_checksum else 1
+
+    candidates = derive_candidates(args.base, affixes=args.affix, years=args.year)
+    if args.command == "scan":
+        try:
+            report = scan_keystore(args.keystore, candidates)
+        except KeystoreError as exc:
+            print(f"error: {exc}", file=sys.stderr)
