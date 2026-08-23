@@ -92,3 +92,10 @@ def main(argv: list[str] | None = None) -> int:
             report = scan_keystore(args.keystore, candidates)
         except KeystoreError as exc:
             print(f"error: {exc}", file=sys.stderr)
+            return 2
+        _print_report(report, args.json)
+        return 0 if report.matched else 1
+
+    try:
+        summary = scan_directory(args.directory, candidates)
+    except KeystoreError as exc:
