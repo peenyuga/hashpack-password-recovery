@@ -99,3 +99,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         summary = scan_directory(args.directory, candidates)
     except KeystoreError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        payload = {
+            "root": summary.root,
+            "matched": summary.matched,
+            "skipped": list(summary.skipped),
