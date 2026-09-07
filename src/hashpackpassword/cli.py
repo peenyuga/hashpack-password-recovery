@@ -106,3 +106,11 @@ def main(argv: list[str] | None = None) -> int:
             "root": summary.root,
             "matched": summary.matched,
             "skipped": list(summary.skipped),
+            "reports": [
+                {
+                    "source": report.source,
+                    "matched": report.matched,
+                    "winner": report.winner,
+                    "attempts": report.attempts,
+                }
+                for report in summary.reports
