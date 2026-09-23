@@ -114,3 +114,10 @@ def main(argv: list[str] | None = None) -> int:
                     "attempts": report.attempts,
                 }
                 for report in summary.reports
+            ],
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+    else:
+        for report in summary.reports:
+            _print_report(report, False)
+        print(f"scanned {len(summary.reports)} keystore(s), {summary.matched} matched")
