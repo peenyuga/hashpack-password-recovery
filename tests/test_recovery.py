@@ -60,3 +60,10 @@ class MnemonicCheckTests(unittest.TestCase):
     def test_accepts_twelve_alphabetic_words_without_wordlist(self) -> None:
         phrase = " ".join(["alpha"] * 12)
         result = check_mnemonic(phrase)
+        self.assertTrue(result.valid_length)
+        self.assertFalse(result.valid_checksum)
+        self.assertEqual(result.word_count, 12)
+
+
+if __name__ == "__main__":
+    unittest.main()
