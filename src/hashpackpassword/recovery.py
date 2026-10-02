@@ -53,3 +53,10 @@ class RecoveryReport:
 
 @dataclass(frozen=True)
 class ScanSummary:
+    """Aggregate result of scanning a directory of backups."""
+
+    root: str
+    reports: tuple[RecoveryReport, ...]
+    skipped: tuple[str, ...]
+
+    @property
