@@ -121,3 +121,10 @@ def main(argv: list[str] | None = None) -> int:
         for report in summary.reports:
             _print_report(report, False)
         print(f"scanned {len(summary.reports)} keystore(s), {summary.matched} matched")
+        if summary.skipped:
+            print(f"skipped {len(summary.skipped)} unreadable file(s)")
+    return 0 if summary.matched else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
