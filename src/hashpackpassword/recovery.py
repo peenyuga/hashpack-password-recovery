@@ -60,3 +60,10 @@ class ScanSummary:
     skipped: tuple[str, ...]
 
     @property
+    def matched(self) -> int:
+        return sum(1 for report in self.reports if report.matched)
+
+
+class KeystoreError(ValueError):
+    """Raised when a keystore file cannot be interpreted."""
+
