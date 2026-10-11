@@ -67,3 +67,9 @@ class ScanSummary:
 class KeystoreError(ValueError):
     """Raised when a keystore file cannot be interpreted."""
 
+
+def _normalise_words(words: Iterable[str]) -> list[str]:
+    return [word.strip().lower() for word in words if word.strip()]
+
+
+def _entropy_from_indices(indices: Sequence[int], word_count: int) -> bytes:
