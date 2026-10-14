@@ -73,3 +73,10 @@ def _normalise_words(words: Iterable[str]) -> list[str]:
 
 
 def _entropy_from_indices(indices: Sequence[int], word_count: int) -> bytes:
+    bits = 11
+    total_bits = word_count * bits
+    checksum_bits = total_bits // 33
+    entropy_bits = total_bits - checksum_bits
+    accumulator = 0
+    for index in indices:
+        accumulator = (accumulator << bits) | index
