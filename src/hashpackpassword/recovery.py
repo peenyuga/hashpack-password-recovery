@@ -80,3 +80,10 @@ def _entropy_from_indices(indices: Sequence[int], word_count: int) -> bytes:
     accumulator = 0
     for index in indices:
         accumulator = (accumulator << bits) | index
+    entropy = accumulator >> checksum_bits
+    return entropy.to_bytes(entropy_bits // 8, "big")
+
+
+def _checksum_bits(entropy: bytes, checksum_bits: int) -> int:
+    digest = hashlib.sha256(entropy).digest()
+    value = int.from_bytes(digest, "big")
