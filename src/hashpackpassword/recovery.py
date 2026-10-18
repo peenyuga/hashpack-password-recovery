@@ -87,3 +87,10 @@ def _entropy_from_indices(indices: Sequence[int], word_count: int) -> bytes:
 def _checksum_bits(entropy: bytes, checksum_bits: int) -> int:
     digest = hashlib.sha256(entropy).digest()
     value = int.from_bytes(digest, "big")
+    return value >> (len(digest) * 8 - checksum_bits)
+
+
+def check_mnemonic(phrase: str, wordlist: Sequence[str] | None = None) -> MnemonicCheck:
+    """Validate a BIP39-style recovery phrase.
+
+    When ``wordlist`` is omitted only the structure (word count and word
