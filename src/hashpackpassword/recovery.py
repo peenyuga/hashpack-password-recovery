@@ -94,3 +94,10 @@ def check_mnemonic(phrase: str, wordlist: Sequence[str] | None = None) -> Mnemon
     """Validate a BIP39-style recovery phrase.
 
     When ``wordlist`` is omitted only the structure (word count and word
+    shape) is validated. When a wordlist is supplied the checksum is verified
+    as well, which is what makes a recovery phrase usable for wallet recovery.
+    """
+    words = _normalise_words(phrase.split())
+    count = len(words)
+    if count not in WORD_COUNTS:
+        return MnemonicCheck(phrase, count, False, False, "unsupported word count")
