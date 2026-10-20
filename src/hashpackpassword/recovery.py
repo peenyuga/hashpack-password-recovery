@@ -101,3 +101,10 @@ def check_mnemonic(phrase: str, wordlist: Sequence[str] | None = None) -> Mnemon
     count = len(words)
     if count not in WORD_COUNTS:
         return MnemonicCheck(phrase, count, False, False, "unsupported word count")
+    if any(not re.fullmatch(r"[a-z]+", word) for word in words):
+        return MnemonicCheck(phrase, count, True, False, "non-alphabetic word")
+    if wordlist is None:
+        return MnemonicCheck(phrase, count, True, False, "checksum not verified")
+    lookup = {word.lower(): index for index, word in enumerate(wordlist)}
+    if len(lookup) < 2048:
+        return MnemonicCheck(phrase, count, True, False, "wordlist too small")
