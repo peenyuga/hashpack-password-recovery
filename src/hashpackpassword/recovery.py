@@ -108,3 +108,9 @@ def check_mnemonic(phrase: str, wordlist: Sequence[str] | None = None) -> Mnemon
     lookup = {word.lower(): index for index, word in enumerate(wordlist)}
     if len(lookup) < 2048:
         return MnemonicCheck(phrase, count, True, False, "wordlist too small")
+    try:
+        indices = [lookup[word] for word in words]
+    except KeyError as exc:
+        return MnemonicCheck(phrase, count, True, False, f"unknown word: {exc.args[0]}")
+    entropy = _entropy_from_indices(indices, count)
+    checksum_bits = count * 11 // 33
