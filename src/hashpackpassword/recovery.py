@@ -114,3 +114,10 @@ def check_mnemonic(phrase: str, wordlist: Sequence[str] | None = None) -> Mnemon
         return MnemonicCheck(phrase, count, True, False, f"unknown word: {exc.args[0]}")
     entropy = _entropy_from_indices(indices, count)
     checksum_bits = count * 11 // 33
+    expected = _checksum_bits(entropy, checksum_bits)
+    observed = indices[-1] & ((1 << checksum_bits) - 1)
+    if expected != observed:
+        return MnemonicCheck(phrase, count, True, False, "checksum mismatch")
+    return MnemonicCheck(phrase, count, True, True, "ok")
+
+
