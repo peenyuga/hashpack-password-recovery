@@ -121,3 +121,10 @@ def check_mnemonic(phrase: str, wordlist: Sequence[str] | None = None) -> Mnemon
     return MnemonicCheck(phrase, count, True, True, "ok")
 
 
+def derive_candidates(
+    base: str,
+    affixes: Sequence[str] = (),
+    years: Sequence[int] = (),
+    separators: Sequence[str] = ("", "-", "_"),
+) -> list[str]:
+    """Build a deterministic, de-duplicated candidate list for a passphrase.
