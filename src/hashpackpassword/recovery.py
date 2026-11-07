@@ -128,3 +128,10 @@ def derive_candidates(
     separators: Sequence[str] = ("", "-", "_"),
 ) -> list[str]:
     """Build a deterministic, de-duplicated candidate list for a passphrase.
+
+    The generator combines the user-supplied base string with common affixes,
+    years and separators so a forgotten keystore passphrase can be tested in
+    a bounded, reproducible order.
+    """
+    seen: set[str] = set()
+    ordered: list[str] = []
