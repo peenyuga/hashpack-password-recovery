@@ -135,3 +135,10 @@ def derive_candidates(
     """
     seen: set[str] = set()
     ordered: list[str] = []
+
+    def add(value: str) -> None:
+        if value and value not in seen:
+            seen.add(value)
+            ordered.append(value)
+
+    add(base)
