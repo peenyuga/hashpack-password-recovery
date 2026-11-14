@@ -142,3 +142,10 @@ def derive_candidates(
             ordered.append(value)
 
     add(base)
+    for separator in separators:
+        for affix in affixes:
+            add(f"{base}{separator}{affix}")
+            add(f"{affix}{separator}{base}")
+        for year in years:
+            add(f"{base}{separator}{year}")
+            add(f"{year}{separator}{base}")
