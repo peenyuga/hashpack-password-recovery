@@ -149,3 +149,10 @@ def derive_candidates(
         for year in years:
             add(f"{base}{separator}{year}")
             add(f"{year}{separator}{base}")
+    for affix in affixes:
+        add(affix)
+    return ordered
+
+
+def _keystore_digest(candidate: str, salt: bytes, iterations: int) -> str:
+    return hashlib.pbkdf2_hmac("sha256", candidate.encode("utf-8"), salt, iterations).hex()
