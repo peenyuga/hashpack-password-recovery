@@ -156,3 +156,9 @@ def derive_candidates(
 
 def _keystore_digest(candidate: str, salt: bytes, iterations: int) -> str:
     return hashlib.pbkdf2_hmac("sha256", candidate.encode("utf-8"), salt, iterations).hex()
+
+
+def _load_keystore(path: Path) -> tuple[bytes, str, str, int]:
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
