@@ -162,3 +162,10 @@ def _load_keystore(path: Path) -> tuple[bytes, str, str, int]:
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
+        raise KeystoreError(f"cannot read keystore {path.name}: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise KeystoreError(f"keystore {path.name} is not a JSON object")
+    crypto = raw.get("crypto") or raw.get("Crypto") or {}
+    if not isinstance(crypto, dict):
+        raise KeystoreError(f"keystore {path.name} has no crypto section")
+    kdf = str(crypto.get("kdf", "pbkdf2")).lower()
