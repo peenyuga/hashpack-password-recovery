@@ -169,3 +169,10 @@ def _load_keystore(path: Path) -> tuple[bytes, str, str, int]:
     if not isinstance(crypto, dict):
         raise KeystoreError(f"keystore {path.name} has no crypto section")
     kdf = str(crypto.get("kdf", "pbkdf2")).lower()
+    kdfparams = crypto.get("kdfparams") or {}
+    if not isinstance(kdfparams, dict):
+        raise KeystoreError(f"keystore {path.name} has no kdfparams")
+    salt_hex = str(kdfparams.get("salt", ""))
+    ciphertext = str(crypto.get("ciphertext", ""))
+    if not salt_hex or not ciphertext:
+        raise KeystoreError(f"keystore {path.name} is missing salt or ciphertext")
