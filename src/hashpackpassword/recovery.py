@@ -176,3 +176,10 @@ def _load_keystore(path: Path) -> tuple[bytes, str, str, int]:
     ciphertext = str(crypto.get("ciphertext", ""))
     if not salt_hex or not ciphertext:
         raise KeystoreError(f"keystore {path.name} is missing salt or ciphertext")
+    try:
+        salt = bytes.fromhex(salt_hex)
+    except ValueError as exc:
+        raise KeystoreError(f"keystore {path.name} has a malformed salt") from exc
+    iterations = int(kdfparams.get("c", KDF_ITERATIONS))
+    return salt, ciphertext, kdf, iterations
+
