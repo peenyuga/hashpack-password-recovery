@@ -190,3 +190,10 @@ def _verify_candidate(candidate: str, salt: bytes, ciphertext: str, iterations: 
     matched = hmac.compare_digest(expected, ciphertext.lower())
     return matched, digest
 
+
+def scan_keystore(path: Path, candidates: Sequence[str]) -> RecoveryReport:
+    """Test candidate passphrases against a single keystore file."""
+    salt, ciphertext, kdf, iterations = _load_keystore(path)
+    results: list[CandidateResult] = []
+    winner: str | None = None
+    for candidate in candidates:
