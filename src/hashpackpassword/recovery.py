@@ -183,3 +183,10 @@ def _load_keystore(path: Path) -> tuple[bytes, str, str, int]:
     iterations = int(kdfparams.get("c", KDF_ITERATIONS))
     return salt, ciphertext, kdf, iterations
 
+
+def _verify_candidate(candidate: str, salt: bytes, ciphertext: str, iterations: int) -> tuple[bool, str]:
+    digest = _keystore_digest(candidate, salt, iterations)
+    expected = hashlib.sha256(digest.encode("utf-8")).hexdigest()
+    matched = hmac.compare_digest(expected, ciphertext.lower())
+    return matched, digest
+
