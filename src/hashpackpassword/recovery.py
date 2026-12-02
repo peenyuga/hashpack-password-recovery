@@ -197,3 +197,10 @@ def scan_keystore(path: Path, candidates: Sequence[str]) -> RecoveryReport:
     results: list[CandidateResult] = []
     winner: str | None = None
     for candidate in candidates:
+        matched, digest = _verify_candidate(candidate, salt, ciphertext, iterations)
+        results.append(CandidateResult(candidate=candidate, matched=matched, digest=digest))
+        if matched and winner is None:
+            winner = candidate
+            break
+    return RecoveryReport(
+        source=str(path),
