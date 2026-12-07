@@ -204,3 +204,9 @@ def scan_keystore(path: Path, candidates: Sequence[str]) -> RecoveryReport:
             break
     return RecoveryReport(
         source=str(path),
+        kind=kdf,
+        attempts=len(results),
+        matched=winner is not None,
+        winner=winner,
+        results=tuple(results),
+    )
