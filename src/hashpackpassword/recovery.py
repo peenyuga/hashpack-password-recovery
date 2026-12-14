@@ -210,3 +210,10 @@ def scan_keystore(path: Path, candidates: Sequence[str]) -> RecoveryReport:
         winner=winner,
         results=tuple(results),
     )
+
+
+def scan_directory(
+    base_dir: Path,
+    candidates: Sequence[str],
+    suffixes: Sequence[str] = (".json", ".keystore"),
+) -> ScanSummary:
