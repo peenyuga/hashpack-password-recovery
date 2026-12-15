@@ -217,3 +217,10 @@ def scan_directory(
     candidates: Sequence[str],
     suffixes: Sequence[str] = (".json", ".keystore"),
 ) -> ScanSummary:
+    """Batch-scan every keystore below ``base_dir``."""
+    root = Path(base_dir)
+    if not root.is_dir():
+        raise KeystoreError(f"base directory not found: {root}")
+    reports: list[RecoveryReport] = []
+    skipped: list[str] = []
+    for path in sorted(root.rglob("*")):
