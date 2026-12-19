@@ -224,3 +224,10 @@ def scan_directory(
     reports: list[RecoveryReport] = []
     skipped: list[str] = []
     for path in sorted(root.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in suffixes:
+            continue
+        try:
+            reports.append(scan_keystore(path, candidates))
+        except KeystoreError:
+            skipped.append(str(path))
+    return ScanSummary(root=str(root), reports=tuple(reports), skipped=tuple(skipped))
